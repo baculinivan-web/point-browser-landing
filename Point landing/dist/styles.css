@@ -499,6 +499,17 @@ main {
     margin: 0;
   }
 
+  /* The screenshots are cropped at the screen edge, so they have to bleed off
+     the same side they do on desktop rather than sit centred. */
+  .feature--minimal .feature-device,
+  .feature--private .feature-device {
+    align-self: flex-end;
+  }
+
+  .feature--fast .feature-device {
+    align-self: flex-start;
+  }
+
   .feature .feature-copy {
     position: relative;
     inset: auto;
