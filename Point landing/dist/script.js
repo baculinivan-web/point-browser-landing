@@ -47,8 +47,12 @@ downloadLinks.forEach((link) => {
 if (hero && stickyDownload) {
   let animationFrame = 0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compactLayout = window.matchMedia('(max-width: 700px)');
 
   const updateScrollEffects = () => {
+    // The stacked mobile layout has no room for the full desktop slide-in.
+    const maxShift = compactLayout.matches ? 12 : 78;
+
     stickyDownload.classList.toggle('is-visible', window.scrollY >= hero.offsetHeight - 1);
 
     const viewportHeight = window.innerHeight;
@@ -66,7 +70,7 @@ if (hero && stickyDownload) {
       const progress = Math.min(1, Math.max(0, rawProgress));
       const easedProgress = 1 - Math.pow(1 - progress, 3);
       const direction = feature.classList.contains('feature--fast') ? -1 : 1;
-      const shift = direction * (1 - easedProgress) * 78;
+      const shift = direction * (1 - easedProgress) * maxShift;
 
       device.style.setProperty('--device-shift', `${shift.toFixed(3)}%`);
     });
@@ -83,5 +87,7 @@ if (hero && stickyDownload) {
   updateScrollEffects();
   window.addEventListener('scroll', requestScrollEffects, { passive: true });
   window.addEventListener('resize', requestScrollEffects);
+  window.addEventListener('orientationchange', requestScrollEffects);
   reduceMotion.addEventListener('change', requestScrollEffects);
+  compactLayout.addEventListener('change', requestScrollEffects);
 }
