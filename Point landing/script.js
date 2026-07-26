@@ -69,7 +69,9 @@ if (hero && stickyDownload) {
       const rawProgress = (viewportHeight - rect.top) / (viewportHeight * 0.72);
       const progress = Math.min(1, Math.max(0, rawProgress));
       const easedProgress = 1 - Math.pow(1 - progress, 3);
-      const direction = feature.classList.contains('feature--fast') ? -1 : 1;
+      const bleedsLeft =
+        feature.classList.contains('feature--fast') || feature.classList.contains('feature--ai');
+      const direction = bleedsLeft ? -1 : 1;
       const shift = direction * (1 - easedProgress) * maxShift;
 
       device.style.setProperty('--device-shift', `${shift.toFixed(3)}%`);

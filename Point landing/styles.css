@@ -348,6 +348,7 @@ main {
   left: 1.25vw;
   width: 13.203125vw;
   height: 3.28125vw;
+  gap: 0.7vw;
   border-radius: 0.78125vw;
   font-size: 1.5625vw;
   opacity: 0;
@@ -445,6 +446,17 @@ main {
   width: 45.3125cqw;
 }
 
+.feature--ai .feature-device {
+  left: 0;
+  width: 52.8125cqw;
+}
+
+.feature--ai .feature-copy {
+  top: 24.296875cqw;
+  left: 54.6875cqw;
+  width: 41.5cqw;
+}
+
 @media (max-width: 700px) {
   .desktop-only {
     display: none;
@@ -506,7 +518,8 @@ main {
     align-self: flex-end;
   }
 
-  .feature--fast .feature-device {
+  .feature--fast .feature-device,
+  .feature--ai .feature-device {
     align-self: flex-start;
   }
 
@@ -537,7 +550,7 @@ main {
     left: max(4.75vw, calc(env(safe-area-inset-left) + 4vw));
     width: clamp(150px, 42.4vw, 220px);
     height: clamp(42px, 11.4vw, 56px);
-    gap: 3.1vw;
+    gap: 2vw;
     border-radius: clamp(11px, 2.9vw, 15px);
     font-size: clamp(15px, 4.4vw, 21px);
   }
