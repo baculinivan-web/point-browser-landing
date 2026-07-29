@@ -457,6 +457,22 @@ main {
   width: 41.5cqw;
 }
 
+.feature--spaces .feature-device {
+  top: 6.25cqw;
+  left: 55.3125cqw;
+  width: 51.171875cqw;
+}
+
+.feature--spaces .feature-copy {
+  top: 27.34375cqw;
+  left: 5.078125cqw;
+  width: 43.75cqw;
+}
+
+.feature--spaces .feature-copy h2 {
+  width: 34.375cqw;
+}
+
 @media (max-width: 700px) {
   .desktop-only {
     display: none;
@@ -514,13 +530,22 @@ main {
   /* The screenshots are cropped at the screen edge, so they have to bleed off
      the same side they do on desktop rather than sit centred. */
   .feature--minimal .feature-device,
-  .feature--private .feature-device {
+  .feature--private .feature-device,
+  .feature--spaces .feature-device {
     align-self: flex-end;
   }
 
   .feature--fast .feature-device,
   .feature--ai .feature-device {
     align-self: flex-start;
+  }
+
+  .feature--spaces .feature-device {
+    order: 1;
+  }
+
+  .feature--spaces .feature-copy {
+    order: 2;
   }
 
   .feature .feature-copy {
