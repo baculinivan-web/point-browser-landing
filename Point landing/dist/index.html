@@ -8,7 +8,7 @@
       content="Point is a fast, private browser that keeps the controls out of your way."
     />
     <title>Point — Look at the web, not your browser</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=26" />
   </head>
   <body>
     <main>
@@ -21,7 +21,7 @@
           aria-label="Open Point on GitHub"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2C6.477 2 2 6.478 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.683-.217.683-.482 0-.237-.009-1.026-.013-1.86-2.782.604-3.369-1.18-3.369-1.18-.455-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.004.07 1.532 1.031 1.532 1.031.892 1.529 2.341 1.087 2.91.831.091-.646.349-1.087.635-1.337-2.221-.253-4.556-1.111-4.556-4.944 0-1.092.39-1.984 1.03-2.683-.104-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0 1 12 6.756a9.56 9.56 0 0 1 2.504.337c1.909-1.294 2.748-1.025 2.748-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.591 1.028 2.683 0 3.842-2.339 4.688-4.566 4.937.359.31.678.92.678 1.855 0 1.34-.012 2.418-.012 2.747 0 .267.18.578.688.48A10.001 10.001 0 0 0 22 12c0-5.522-4.477-10-10-10Z" />
+            <path id="github-mark" d="M12 2C6.477 2 2 6.478 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.683-.217.683-.482 0-.237-.009-1.026-.013-1.86-2.782.604-3.369-1.18-3.369-1.18-.455-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.004.07 1.532 1.031 1.532 1.031.892 1.529 2.341 1.087 2.91.831.091-.646.349-1.087.635-1.337-2.221-.253-4.556-1.111-4.556-4.944 0-1.092.39-1.984 1.03-2.683-.104-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0 1 12 6.756a9.56 9.56 0 0 1 2.504.337c1.909-1.294 2.748-1.025 2.748-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.591 1.028 2.683 0 3.842-2.339 4.688-4.566 4.937.359.31.678.92.678 1.855 0 1.34-.012 2.418-.012 2.747 0 .267.18.578.688.48A10.001 10.001 0 0 0 22 12c0-5.522-4.477-10-10-10Z" />
           </svg>
           <span class="sr-only">GitHub</span>
         </a>
@@ -62,11 +62,23 @@
       </a>
 
       <section class="feature feature--minimal" aria-labelledby="minimal-title">
-        <img
-          class="feature-device"
-          src="Minimal.png"
-          alt="Point’s sidebar controls displayed over an Apple webpage"
-        />
+        <div class="feature-device">
+          <img
+            src="Minimal.png"
+            width="1388"
+            height="1386"
+            alt="Point’s sidebar controls displayed over an Apple webpage"
+          />
+          <video
+            class="minimal-demo"
+            src="minimal-demo.mp4?v=2"
+            poster="minimal-demo-poster.jpg"
+            aria-hidden="true"
+            preload="none"
+            muted
+            playsinline
+          ></video>
+        </div>
         <div class="feature-copy">
           <h2 id="minimal-title">Minimize distractions</h2>
           <p>
@@ -85,7 +97,7 @@
           alt="A colorful design application running in Point"
         />
         <div class="feature-copy">
-          <h2 id="fast-title">Fast. No, <em>FAAAAAAST</em></h2>
+          <h2 id="fast-title">Fast. No, <em class="fast-word">FAAAAAAST<span class="fast-trail" aria-hidden="true">FAAAAAAST</span></em></h2>
           <p>
             Built on native WebKit, Point<span class="desktop-only"><br /></span>
             effortlessly glides through the<span class="desktop-only"><br /></span>
@@ -97,11 +109,17 @@
       </section>
 
       <section class="feature feature--private" aria-labelledby="private-title">
-        <img
-          class="feature-device"
-          src="Private.png"
-          alt="A private Point window with browsing data kept locally"
-        />
+        <div class="feature-device">
+          <img class="macbook-frame" src="Private.png" width="1310" height="1386" alt="" />
+          <div class="macbook-screen">
+            <img
+              src="private-demo.png"
+              width="2000"
+              height="1250"
+              alt="A private Point window showing DuckDuckGo search results"
+            />
+          </div>
+        </div>
         <div class="feature-copy">
           <h2 id="private-title">
             What happens on your<span class="desktop-only"><br /></span>
@@ -120,20 +138,36 @@
       </section>
 
       <section class="feature feature--ai" aria-labelledby="ai-title">
-        <img
-          class="feature-device"
-          src="Ai.png"
-          alt="Point's AI assistant summarising a page in a side chat panel"
-        />
+        <div class="feature-device">
+          <img class="macbook-frame" src="Ai.png" width="1352" height="1386" alt="" />
+          <div class="macbook-screen macbook-screen--right">
+            <img
+              src="ai-demo.png"
+              width="2000"
+              height="1250"
+              alt="ChatGPT open as a Side App in Point, answering a question about the active Apple webpage"
+            />
+          </div>
+        </div>
         <div class="feature-copy">
           <h2 id="ai-title">Yeah, it has <span class="ai-word">AI</span> (ofc it does)</h2>
           <p>
-            Use local model via Ollama, or<span class="desktop-only"><br /></span>
-            connect your own API key and use<span class="desktop-only"><br /></span>
-            In app AI assistant. It can use<span class="desktop-only"><br /></span>
-            the web like you do in background.
+            Use ChatGPT, Claude, or Gemini as Side Apps.
+            Opt in to MCP<sup><button class="mcp-note" type="button" aria-label="MCP privacy note" aria-haspopup="dialog" aria-controls="mcp-privacy">1</button></sup>
+            to give your assistant access to pages and tabs.
+          </p>
+          <p class="trademark-note">
+            ChatGPT, Claude, and Gemini are trademarks of
+            <a href="https://openai.com/brand/">OpenAI</a>,
+            <a href="https://www.anthropic.com/legal/trademark-guidelines">Anthropic</a>, and
+            <a href="https://about.google/brand-resource-center/trademark-list/">Google</a>, respectively.
           </p>
         </div>
+        <dialog class="mcp-privacy" id="mcp-privacy" aria-labelledby="mcp-privacy-title">
+          <h2 id="mcp-privacy-title">MCP and your data</h2>
+          <p>Point’s MCP relay collects zero telemetry and does not log or store the data it forwards.</p>
+          <p>If you opt in, your AI provider can request tab details and page text. It handles that data under its own privacy policy.</p>
+        </dialog>
       </section>
 
       <section class="feature feature--spaces" aria-labelledby="spaces-title">
@@ -145,13 +179,33 @@
             mess with your business
           </p>
         </div>
-        <img
-          class="feature-device"
-          src="SpacesMacImage.png"
-          alt="Point spaces shown on a MacBook with a green workspace and research page"
-        />
+        <div class="feature-device">
+          <img class="macbook-frame" src="SpacesMacImage.png" width="1310" height="1386" alt="" />
+          <div class="macbook-screen">
+            <img
+              src="spaces-demo.png"
+              width="2000"
+              height="1250"
+              alt="Point’s Research space with its icon picker open beside Our World in Data"
+            />
+          </div>
+        </div>
       </section>
     </main>
-    <script src="script.js"></script>
+    <footer class="site-footer">
+      <a class="download-button" href="https://github.com/baculinivan-web/Point/releases/download/v0.5.6/Point.dmg">
+        <img src="Big download logo.png" alt="" />
+        Download
+        <span class="download-size">7.9 MB</span>
+      </a>
+      <a class="github-star" href="https://github.com/baculinivan-web/Point">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#github-mark" />
+        </svg>
+        Star on GitHub
+      </a>
+      <p class="footer-credit">built by <a href="https://ivan-selected-work-preview.vercel.app/">@batsulin_ivan</a></p>
+    </footer>
+    <script src="script.js?v=8"></script>
   </body>
 </html>

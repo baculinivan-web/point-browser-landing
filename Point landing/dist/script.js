@@ -1,10 +1,10 @@
 const hero = document.querySelector('.hero');
 const stickyDownload = document.querySelector('.download-button--sticky');
 const features = [...document.querySelectorAll('.feature')];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (hero && stickyDownload) {
   let animationFrame = 0;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compactLayout = window.matchMedia('(max-width: 700px)');
 
   const updateScrollEffects = () => {
@@ -50,4 +50,39 @@ if (hero && stickyDownload) {
   window.addEventListener('orientationchange', requestScrollEffects);
   reduceMotion.addEventListener('change', requestScrollEffects);
   compactLayout.addEventListener('change', requestScrollEffects);
+}
+
+const minimalDemo = document.querySelector('.minimal-demo');
+
+if (minimalDemo) {
+  let inView = false;
+
+  const updatePlayback = () => {
+    if (inView && !reduceMotion.matches && !minimalDemo.ended) {
+      minimalDemo.play().catch(() => {});
+    } else {
+      minimalDemo.pause();
+    }
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updatePlayback();
+  });
+
+  observer.observe(minimalDemo);
+  reduceMotion.addEventListener('change', updatePlayback);
+}
+
+const mcpNote = document.querySelector('.mcp-note');
+const mcpPrivacy = document.querySelector('#mcp-privacy');
+
+if (mcpNote && mcpPrivacy) {
+  mcpNote.addEventListener('click', () => mcpPrivacy.showModal());
+  mcpPrivacy.addEventListener('click', (event) => {
+    const { left, right, top, bottom } = mcpPrivacy.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      mcpPrivacy.close();
+    }
+  });
 }

@@ -193,7 +193,6 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: -2px;
   filter: drop-shadow(0 18px 40px rgba(15, 23, 42, 0.14));
 }
 
@@ -215,11 +214,10 @@ main {
   font-size: 1.5625cqw;
   font-weight: 500;
   line-height: 1;
-  transition: transform 180ms ease, background-color 180ms ease;
+  transition: background-color 180ms ease;
 }
 
 .download-button:hover {
-  transform: scale(1.035);
   background: #1c1c1c;
 }
 
@@ -283,10 +281,6 @@ main {
   transform: translateY(0);
 }
 
-.download-button--sticky.is-visible:hover {
-  transform: scale(1.035);
-}
-
 .feature-device {
   position: absolute;
   top: 5.46875cqw;
@@ -311,8 +305,12 @@ main {
   letter-spacing: -0.026em;
 }
 
-.feature-copy p {
+.feature-copy p,
+.mcp-privacy {
   font-size: 2.5cqw;
+}
+
+.feature-copy p {
   font-weight: 500;
   line-height: 1.21875;
   letter-spacing: -0.018em;
@@ -321,6 +319,23 @@ main {
 .feature--minimal .feature-device {
   left: 45.78125cqw;
   width: 54.21875cqw;
+}
+
+.feature--minimal .feature-device img {
+  width: 100%;
+  height: auto;
+}
+
+.minimal-demo {
+  /* Match the visible screen within the 1388 × 1386 MacBook image. */
+  position: absolute;
+  top: calc(60 / 1386 * 100%);
+  left: calc(222 / 1388 * 100%);
+  width: calc(1166 / 1388 * 100%);
+  height: calc(1145 / 1386 * 100%);
+  border-top-left-radius: 3%;
+  object-fit: cover;
+  object-position: left center;
 }
 
 .feature--minimal .feature-copy {
@@ -340,8 +355,25 @@ main {
   width: 39.921875cqw;
 }
 
-.feature--fast h2 em {
-  font-style: italic;
+.fast-word {
+  position: relative;
+  display: inline-block;
+  margin-inline-start: 0.2em;
+  isolation: isolate;
+}
+
+.fast-trail {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  color: transparent;
+  text-shadow:
+    -0.04em 0 #ff4d00,
+    -0.08em 0 #ff7000,
+    -0.12em 0 #ff9200,
+    -0.16em 0 #ffb000;
+  pointer-events: none;
+  user-select: none;
 }
 
 .feature--private {
@@ -356,6 +388,40 @@ main {
 .feature--private .feature-device {
   left: 48.828125cqw;
   width: 51.171875cqw;
+}
+
+.macbook-frame {
+  width: 100%;
+  height: auto;
+}
+
+.macbook-screen {
+  /* Match the visible screen within the 1310 × 1386 MacBook image. */
+  position: absolute;
+  inset: calc(60 / 1386 * 100%) 0 calc(180 / 1386 * 100%) calc(222 / 1310 * 100%);
+  overflow: hidden;
+  border-top-left-radius: 2.6%;
+}
+
+.macbook-screen img {
+  /* Fill the display with the 1208 rows below the 42px macOS menu bar. */
+  position: absolute;
+  top: calc(-42 / 1208 * 100%);
+  left: 0;
+  width: auto;
+  height: calc(1250 / 1208 * 100%);
+  max-width: none;
+}
+
+.macbook-screen--right {
+  /* The AI mockup shows the right edge of a 1352px-wide MacBook image. */
+  inset-inline: 0 calc(220 / 1352 * 100%);
+  border-radius: 0 2.6% 0 0;
+}
+
+.macbook-screen--right img {
+  right: 0;
+  left: auto;
 }
 
 .feature--private .feature-copy {
@@ -386,6 +452,51 @@ main {
   width: 41.5cqw;
 }
 
+.feature--ai .trademark-note {
+  margin-top: 1em;
+  color: rgba(0, 0, 0, 0.54);
+  font-size: clamp(13px, 1.2cqw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.mcp-note {
+  padding: 0 0.25em;
+  border: 0;
+  background: transparent;
+  color: #374151;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mcp-privacy {
+  width: min(46rem, calc(100% - 2rem));
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 0;
+  border-radius: 0.75rem;
+  color: #525866;
+  background: #fff;
+  line-height: 1.55;
+}
+
+.mcp-privacy::backdrop {
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.mcp-privacy h2 {
+  margin: 0;
+  color: #000;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mcp-privacy p {
+  margin: 0.75rem 0 0;
+}
+
 .feature--spaces .feature-device {
   top: 6.25cqw;
   left: 55.3125cqw;
@@ -400,6 +511,70 @@ main {
 
 .feature--spaces .feature-copy h2 {
   width: 34.375cqw;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(2rem, 5vw, 5rem) 1rem;
+  background:
+    radial-gradient(ellipse 72% 60% at 50% 0%, rgba(147, 197, 253, 0.26) 0%, rgba(147, 197, 253, 0) 75%),
+    linear-gradient(0deg, #fff 0%, #edf0f7 58%, #dce2ee 100%);
+}
+
+.site-footer > a {
+  position: static;
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.footer-credit {
+  flex-basis: 100%;
+  margin: 0.5rem 0 0;
+  color: #525866;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.site-footer .download-button img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.download-size {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.875em;
+  white-space: nowrap;
+}
+
+.site-footer .github-star {
+  border-color: #d5dbe5;
+  background: #fff;
+}
+
+.github-star svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.github-star:hover {
+  background: #edf0f5;
 }
 
 @media (max-width: 700px) {
@@ -511,9 +686,13 @@ main {
     letter-spacing: -0.035em;
   }
 
+  .feature .feature-copy p,
+  .mcp-privacy {
+    font-size: clamp(16px, 4.6vw, 25px);
+  }
+
   .feature .feature-copy p {
     margin-top: 3.2vw;
-    font-size: clamp(16px, 4.6vw, 25px);
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
@@ -552,5 +731,9 @@ main {
 
   .feature-device {
     transform: none !important;
+  }
+
+  .minimal-demo {
+    display: none;
   }
 }

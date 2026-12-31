@@ -1,7 +1,9 @@
 const contentTypes = {
   ".css": "text/css; charset=UTF-8",
   ".html": "text/html; charset=UTF-8",
+  ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=UTF-8",
+  ".mp4": "video/mp4",
   ".png": "image/png",
   ".svg": "image/svg+xml",
 };
