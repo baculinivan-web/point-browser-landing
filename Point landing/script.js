@@ -2,12 +2,6 @@ const hero = document.querySelector('.hero');
 const stickyDownload = document.querySelector('.download-button--sticky');
 const features = [...document.querySelectorAll('.feature')];
 
-if (hero) {
-  window.setTimeout(() => {
-    hero.classList.add('is-expanded');
-  }, 1000);
-}
-
 if (hero && stickyDownload) {
   let animationFrame = 0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -8,7 +8,7 @@
       content="Point is a fast, private browser that keeps the controls out of your way."
     />
     <title>Point — Look at the web, not your browser</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
     <main>
@@ -26,51 +26,33 @@
           <span class="sr-only">GitHub</span>
         </a>
 
-        <h1 id="hero-title">
-          Get the
-          <span class="chrome-word" aria-label="chrome">
-            <span>c</span><span>h</span><span>r</span><span>o</span><span>m</span><span>e</span>
-          </span>
-          out of the way
-        </h1>
+        <div class="hero-header">
+          <h1 id="hero-title">
+            Get the
+            <span class="chrome-word" aria-label="chrome">
+              <span>c</span><span>h</span><span>r</span><span>o</span><span>m</span><span>e</span>
+            </span>
+            out of the way
+          </h1>
 
-        <div class="hero-device" aria-label="Point browser shown on an iMac">
-          <img class="hero-shell" src="Hero.png" alt="" aria-hidden="true" />
+          <p class="hero-subtitle">Look at the web, not your browser</p>
 
-          <div class="browser-window">
-            <div class="browser-chrome" aria-hidden="true">
-              <div class="browser-tabs">
-                <i class="window-dot red"></i>
-                <i class="window-dot yellow"></i>
-                <i class="window-dot green"></i>
-                <i class="tab"></i>
-                <i class="tab second"></i>
-              </div>
-              <div class="browser-toolbar">
-                <span class="back">←</span>
-                <span>→</span>
-                <span>↻</span>
-                <i class="address"></i>
-                <i class="toolbar-pill"></i>
-              </div>
-              <div class="bookmark-bar"><i></i><i></i><i></i></div>
-            </div>
+          <a
+            class="download-button download-button--hero"
+            href="https://github.com/baculinivan-web/Point/releases/latest"
+            aria-label="Download Point"
+          >
+            <img src="Big download logo.png" alt="" />
+            <span>Download</span>
+          </a>
+        </div>
 
-            <div class="hero-art" aria-hidden="true">
-              <img src="Hero.png" alt="" />
-            </div>
-
-            <div class="hero-download-panel">
-              <div>
-                <h2>Download Point</h2>
-                <p>Look at the web, not your browser</p>
-              </div>
-              <a class="download-button download-button--large" href="https://github.com/baculinivan-web/Point/releases/latest" aria-label="Download Point">
-                <img src="Big download logo.png" alt="" />
-                <span>Download</span>
-              </a>
-            </div>
-          </div>
+        <div class="hero-showcase">
+          <img
+            class="hero-macbook"
+            src="Hero-macbook.png?v=5"
+            alt="Point browser fullscreen on a MacBook Pro with a translucent floating sidebar over A24"
+          />
         </div>
       </section>
 
@@ -144,7 +126,7 @@
           alt="Point's AI assistant summarising a page in a side chat panel"
         />
         <div class="feature-copy">
-          <h2 id="ai-title">Yeah, it has AI (ofc it does)</h2>
+          <h2 id="ai-title">Yeah, it has <span class="ai-word">AI</span> (ofc it does)</h2>
           <p>
             Use local model via Ollama, or<span class="desktop-only"><br /></span>
             connect your own API key and use<span class="desktop-only"><br /></span>
